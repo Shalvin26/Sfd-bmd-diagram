@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mechanical project </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Rajdhani:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div class="heading"><p class="intro">Mechanics of Solids</p></div>
+
+<div class="explorebeam"><p class="explore">Explore the shear force and 
+    <br>bending moment diagrams for  simply
+    <br>supported beams under different types of loading.</p>
+    <img  class="beamimg"
+    src="" alt="" width="300px" >
+</div>
+
+<button class="exbutton" onclick="document.getElementById('input-section').scrollIntoView({behavior:'smooth'});"><a href="#explore">Explore</a></button>
+
+<section class="requirements">
+  <h2 class="section-heading">These are the values required</h2>
+  
+  <div class="glass-container">
+    <div class="glass-card">
+      <h3>Beam Length</h3>
+      <p>Provide the total length of the beam (L).</p>
+    </div>
+
+    <div class="glass-card">
+      <h3>Span Details</h3>
+      <p>Mention support positions and span values.</p>
+    </div>
+
+    <div class="glass-card">
+      <h3>Load Values</h3>
+      <p>Enter point load, UDL, or varying load values.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="theory">
+  <h2 class="section-heading">Understanding Beams, Shear Force & Bending Moment Diagrams</h2>
+  
+  <div class="theory-container">
+    
+    <div class="theory-card">
+      <h3>Beam</h3>
+      <p>A beam is a structural element that primarily resists loads applied laterally to the beam's axis. It transfers the load to supports such as walls or columns.</p>
+    </div>
+
+    <div class="theory-card">
+      <h3>Shear Force Diagram (SFD)</h3>
+      <p>A shear force diagram shows how the internal shear force varies along the length of a beam. It helps in analyzing where the beam may fail due to shear.</p>
+    </div>
+
+    <div class="theory-card">
+      <h3>Bending Moment Diagram (BMD)</h3>
+      <p>A bending moment diagram represents how the bending moment changes along the beam. It shows the critical points of maximum bending stress.</p>
+    </div>
+
+    <div class="theory-card">
+      <h3>Types of Loads</h3>
+      <ul>
+        <li><b>Point Load:</b> Load acting at a specific point on the beam.</li>
+        <li><b>UDL (Uniformly Distributed Load):</b> Load spread evenly over a span of the beam.</li>
+        <li><b>UVL (Uniformly Varying Load):</b> Load intensity varies linearly across the span.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section  id="input-section" class="input-section">
+  <h2 class="section-heading">Enter Your Values</h2>
+  
+
+  <form class="glass-form">
+    <label for="beamLength">Beam Length (m):</label>
+    <input type="number" id="beamLength" name="beamLength" placeholder="e.g. 10" required>
+
+    <label for="span">Span Details (m):</label>
+    <input type="text" id="span" name="span" placeholder="e.g. Support at 3m, 7m">
+
+    <label for="load">Load Values (kN/m):</label>
+   <select id="loadType">
+    <option value="point">Point Load</option>
+    <option value="udl">UDL</option>
+    <option value="uvl">UVL</option>
+  </select>
+
+  <label for="magnitude">Magnitude:</label>
+  <input type="number" id="magnitude" placeholder="Value">
+
+  <label for="position">Position (m):</label>
+  <input type="number" id="position" placeholder="e.g. 5">
+
+  <button type="button" onclick="addLoad()">Add Load</button>
+
+
+<ul id="loadList"></ul>
+
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+
+
+
+</body>
+<script>
+  let loads = [];
+
+  function addLoad() {
+    const loadType = document.getElementById("loadType").value;
+    const magnitude = document.getElementById("magnitude").value;
+    const position = document.getElementById("position").value;
+
+    if (!magnitude) {
+      alert("Please enter magnitude!");
+      return;
+    }
+
+    // Create load object
+    const load = { type: loadType, magnitude: magnitude, position: position };
+    loads.push(load);
+
+    // Update UI
+    updateLoadList();
+  }
+
+  function updateLoadList() {
+    const loadList = document.getElementById("loadList");
+    loadList.innerHTML = ""; // Clear list
+
+    loads.forEach((load, index) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span><b>${load.type.toUpperCase()}</b> | Mag: ${load.magnitude} | Pos: ${load.position}m</span>
+        <button onclick="removeLoad(${index})">Remove</button>
+      `;
+      loadList.appendChild(li);
+    });
+  }
+
+  function removeLoad(index) {
+    loads.splice(index, 1);
+    updateLoadList();
+  }
+
+</script>
+
+</html>
