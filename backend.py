@@ -4,7 +4,9 @@ import numpy as np
 L=6.0
 
 
-#for point load information
+#for point load information. 
+# It is list of dictionaries.
+# x gives distance from left support and P gives magnitude of point load (+ve downwards)
 point_loads=[
     {"x":4.5,"P":5.0},
     
@@ -73,11 +75,11 @@ print(f"Reaction at support RA:{R_a:.2f} kN ,RB= {R_b:.2f} kN")
 ##calculation of shear force and bending moment 
 
 nx=500
-x_vals=np.linspace(0,L,nx)
-SF=np.zeros(nx)
+x_vals=np.linspace(0,L,nx) # this a numpy array of nx values from 0 to L.
+SF=np.zeros(nx)    # this makes numpy array of length nx with all values zero
 BM=np.zeros(nx)
 
-for i,x in enumerate(x_vals):
+for i,x in enumerate(x_vals):     # x_vals is array defined above
     shear=R_a
     moment=R_a*x
     for load in all_loads:
@@ -89,8 +91,8 @@ for i,x in enumerate(x_vals):
 
 
 #max bending moment
-max_BM = np.max(BM)
-max_BM_x = x_vals[np.argmax(BM)]
+max_BM = np.max(BM)    # numpy function it gives largest value in BM array.
+max_BM_x = x_vals[np.argmax(BM)]   #np.argmax is numpy function it gives index position of largest value in BM array.  
 
 print(f"Maximum Bending Moment = {max_BM:.2f} kNm at x = {max_BM_x:.2f} m")
 
